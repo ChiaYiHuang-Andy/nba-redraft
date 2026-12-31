@@ -4,6 +4,8 @@ NBA teams trade draft picks like currency, but how well does a pick predict a pl
 
 Final project on a self-chosen topic for Big Data and Cloud Computing, Olin Business School, Washington University in St. Louis, Fall 2026.
 
+**[Read the full report (PDF, 10 pages)](docs/Redrafting_the_NBA_Report.pdf)** for the business problem, methodology, and recommendations.
+
 ## Key findings
 
 - **Teams beat chance, but miss often.** The No. 1 pick was the best player in his class in 13 of 26 years. 55% of each class's true top five were not top-five picks.
@@ -53,7 +55,7 @@ NBA draft history ────────────────────�
 | `06_lottery_smoothed.py` | Values the simulated lotteries on the fitted curve, because each slot average rests on only 26 players |
 | `07_charts.py` | Draws the charts |
 
-The MapReduce job read 15,627,290 events and wrote 13,971 player-seasons ([job counters](docs/mapreduce_counters.png)). On the shared server, a full scan by season took 1 min 01 s in Hive and 11 s in Impala.
+The MapReduce job read 15,627,290 events and wrote 13,971 player-seasons ([job completed](docs/mapreduce_completed.png), [job counters](docs/mapreduce_counters.png)), and Hive reads the events as [29 season partitions](docs/hive_partitions.png). On the shared server, the same full scan by season took [1 min 01 s in Hive](docs/hive_scan_1m01s.png) and [11 s in Impala](docs/impala_scan_11s.png). The account prefix in the table names is hidden in these screenshots.
 
 ## Run it
 
